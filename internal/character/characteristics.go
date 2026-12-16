@@ -6,12 +6,40 @@ const (
 	StartLevel int = 1
 )
 
+type statGrowth struct {
+	strength     int
+	agility      int
+	intelligence int
+	maxHP        int
+}
+
 type characteristics struct {
 	maxHP        int
 	maxMana      int
 	strength     int
 	agility      int
 	intelligence int
+}
+
+var charsStatGrowth = map[Class]statGrowth{
+	Warrior: {
+		strength:     3,
+		agility:      2,
+		intelligence: 1,
+		maxHP:        20,
+	},
+	Mage: {
+		strength:     1,
+		agility:      1,
+		intelligence: 3,
+		maxHP:        10,
+	},
+	Rogue: {
+		strength:     2,
+		agility:      3,
+		intelligence: 1,
+		maxHP:        15,
+	},
 }
 
 var characterCharacteristics = map[Class]characteristics{
@@ -47,7 +75,45 @@ func (c *Character) GainXP(amount int) error {
 	}
 	c.xp += amount
 	for c.xp >= c.XPForNextLevel() {
-		c.levelUp()
+		if err := c.levelUp(); err != nil {
+			return err
+		}
 	}
+	return nil
+}
+
+func (c *Character) ReceiveReward(exp, gold int) error {
+	char := *c
+	if err := char.GainXP(exp); err != nil {
+		return err
+	}
+	if err := char.AddGold(gold); err != nil {
+		return err
+	}
+	*c = char
+	return nil
+}
+
+func (c *Character) XPForNextLevel() int {
+	return c.level * NextLevelRate
+}
+
+func (c *Character) levelUp() error {
+	if c.xp < c.XPForNextLevel() {
+		return nil
+	}
+	char := *c
+
+	growth := charsStatGrowth[char.class]
+	char.strength += growth.strength
+	char.agility += growth.agility
+	char.intelligence += growth.intelligence
+	if err := char.hp.IncreaseMaximum(growth.maxHP); err != nil {
+		return err
+	}
+	char.level++
+	char.xp -= c.XPForNextLevel()
+
+	*c = char
 	return nil
 }

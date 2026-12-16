@@ -58,26 +58,3 @@ func (c *Character) Rest() error {
 	}
 	return nil
 }
-
-func (c *Character) ReceiveReward(exp, gold int) error {
-	char := *c
-	if err := char.GainXP(exp); err != nil {
-		return err
-	}
-	if err := char.AddGold(gold); err != nil {
-		return err
-	}
-	*c = char
-	return nil
-}
-
-func (c *Character) XPForNextLevel() int {
-	return c.level * NextLevelRate
-}
-
-func (c *Character) levelUp() {
-	if c.xp >= c.XPForNextLevel() {
-		c.xp -= c.XPForNextLevel()
-		c.level++
-	}
-}

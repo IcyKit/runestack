@@ -11,7 +11,7 @@ func RenderCharacter(c *character.Character) string {
 	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Name:", c.Name()))
 	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Class:", c.Class()))
 	box.AddLine(fmt.Sprintf("%-*s%d", DefaultLabelWidth, "Level:", c.Level()))
-	box.AddLine(fmt.Sprintf("%-*s%d", DefaultLabelWidth, "XP:", c.XP()))
+	box.AddLine(fmt.Sprintf("%-*s%s %d/%d", DefaultLabelWidth, "XP:", DrawBar(c.XP(), c.XPForNextLevel(), DefaultBarWidth), c.XP(), c.XPForNextLevel()))
 	box.AddSeparator()
 	box.AddLine(fmt.Sprintf("%-*s%s %d/%d", DefaultLabelWidth, "HP:", DrawBar(c.HP(), c.MaxHP(), DefaultBarWidth), c.HP(), c.MaxHP()))
 	box.AddLine(fmt.Sprintf("%-*s%s %d/%d", DefaultLabelWidth, "Mana:", DrawBar(c.Mana(), c.MaxMana(), DefaultBarWidth), c.Mana(), c.MaxMana()))

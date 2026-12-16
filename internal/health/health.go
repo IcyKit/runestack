@@ -1,5 +1,7 @@
 package health
 
+import "math"
+
 type Health struct {
 	current int
 	maximum int
@@ -47,5 +49,16 @@ func (h *Health) Heal(amount int) error {
 	}
 
 	h.current += min(h.maximum-h.current, amount)
+	return nil
+}
+
+func (h *Health) IncreaseMaximum(amount int) error {
+	if amount < 0 {
+		return ErrNegativeAmount
+	}
+	if amount > math.MaxInt-h.maximum {
+		return ErrInvalidIncreaseAmount
+	}
+	h.maximum += amount
 	return nil
 }
