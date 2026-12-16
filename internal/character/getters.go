@@ -31,3 +31,7 @@ func (c *Character) Intelligence() int {
 func (c *Character) Gold() int {
 	return c.gold
 }
+
+func (c *Character) AttackPower() int {
+	return c.strength
+}

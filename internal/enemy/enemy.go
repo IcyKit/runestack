@@ -1,6 +1,11 @@
 package enemy
 
-import "terminal-rpg/internal/health"
+import (
+	"maps"
+	"math/rand/v2"
+	"slices"
+	"terminal-rpg/internal/health"
+)
 
 type Type string
 
@@ -79,4 +84,27 @@ func (e *Enemy) HP() int {
 
 func (e *Enemy) MaxHP() int {
 	return e.hp.Maximum()
+}
+
+func (e *Enemy) AttackPower() int {
+	return e.startCharacteristics.strength
+}
+
+func (e *Enemy) XPReward() int {
+	return e.startCharacteristics.xpReward
+}
+
+func (e *Enemy) GoldReward() int {
+	return e.startCharacteristics.goldReward
+}
+
+func (e *Enemy) Type() Type {
+	return e.enemyType
+}
+
+// Возвращает рандомный тип противника
+func RandomType() Type {
+	types := slices.Collect(maps.Keys(enemyCharacteristics))
+	num := rand.IntN(len(types))
+	return types[num]
 }
