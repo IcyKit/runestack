@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✦ RuneStack
+# RuneStack
 
 <img src="https://wsrv.nl/?url=https%3A%2F%2Fencrypted-tbn0.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcSB7kn2xCVT68HZcQiM54NG6gTaq4rRSYtBakFkroAJM7r66tHyKmoXEcs%26s%3D10&amp;w=1200&amp;h=300&amp;fit=cover" alt="Средневековый мир RuneStack" width="100%">
 
