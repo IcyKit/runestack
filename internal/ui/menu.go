@@ -1,0 +1,27 @@
+package ui
+
+import "fmt"
+
+const DefaultLabelWidth = 15
+const DefaultCardWidth = 35
+
+func PrintStartText() {
+	fmt.Println("RuneStack")
+	fmt.Println("v0.0.1")
+	fmt.Println("Приветствую тебя, странник!")
+	fmt.Println("─────────────── ✦ ─────────────────")
+	fmt.Println("Когда-то древние руны поддерживали равновесие между мирами, но после Великого Раскола их сила начала угасать.\nКоролевства пали, забытые существа пробудились, а дороги стали опаснее самих подземелий.\nТы начинаешь свой путь обычным странником, которому предстоит найти своё место среди руин погибшей цивилизации.\nСтанешь ли ты её спасителем или причиной окончательной гибели?")
+	fmt.Println()
+}
+
+func RenderMenu() string {
+	box := NewBox(DefaultCardWidth)
+	box.AddLine("GAME MENU")
+	box.AddSeparator()
+	box.AddLine("[1] Character")
+	box.AddLine("[2] Rest")
+	box.AddLine("[3] Inventory")
+	box.AddLine("[4] Explore")
+	box.AddLine("[0] Exit")
+	return box.String()
+}
