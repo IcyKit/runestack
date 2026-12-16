@@ -1,35 +1,27 @@
 package character
 
 const (
-	warriorStartHP int = 150
-	mageStartHP    int = 80
-	rogueStartHP   int = 100
+	warriorMaxHP int = 150
+	mageMaxHP    int = 80
+	rogueMaxHP   int = 100
 )
 
 func (c *Character) TakeDamage(dmg int) error {
-	if dmg < 0 {
-		return ErrNegativeAmount
-	}
-	if !c.IsAlive() {
-		return ErrCharacterDead
-	}
-	if c.hp < dmg {
-		c.hp = 0
-		return nil
-	}
-
-	c.hp -= dmg
-	return nil
+	return c.hp.TakeDamage(dmg)
 }
 
 func (c *Character) Heal(amount int) error {
-	if amount < 0 {
-		return ErrNegativeAmount
-	}
-	if !c.IsAlive() {
-		return ErrCharacterDead
-	}
+	return c.hp.Heal(amount)
+}
 
-	c.hp += min(c.maxHP-c.hp, amount)
-	return nil
+func (c *Character) IsAlive() bool {
+	return c.hp.IsAlive()
+}
+
+func (c *Character) HP() int {
+	return c.hp.Current()
+}
+
+func (c *Character) MaxHP() int {
+	return c.hp.Maximum()
 }

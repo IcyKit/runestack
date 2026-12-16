@@ -66,11 +66,7 @@ func New(enemyType Type) (*Enemy, error) {
 }
 
 func (e *Enemy) TakeDamage(dmg int) error {
-	err := e.hp.TakeDamage(dmg)
-	if err != nil {
-		return err
-	}
-	return nil
+	return e.hp.TakeDamage(dmg)
 }
 
 func (e *Enemy) IsAlive() bool {
@@ -82,5 +78,5 @@ func (e *Enemy) HP() int {
 }
 
 func (e *Enemy) MaxHP() int {
-	return e.MaxHP()
+	return e.hp.Maximum()
 }

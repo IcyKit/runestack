@@ -1,9 +1,9 @@
 package character
 
 const (
-	WarriorStartMana int = 30
-	MageStartMana    int = 150
-	RogueStartMana   int = 60
+	warriorMaxMana int = 30
+	mageMaxMana    int = 150
+	rogueMaxMana   int = 60
 )
 
 func (c *Character) SpendMana(amount int) error {
@@ -31,4 +31,12 @@ func (c *Character) RestoreMana(amount int) error {
 
 	c.mana += min(c.maxMana-c.mana, amount)
 	return nil
+}
+
+func (c *Character) Mana() int {
+	return c.mana
+}
+
+func (c *Character) MaxMana() int {
+	return c.maxMana
 }

@@ -2,6 +2,7 @@ package character
 
 import (
 	"strings"
+	"terminal-rpg/internal/health"
 )
 
 const (
@@ -9,10 +10,7 @@ const (
 )
 
 type characteristics struct {
-	class        Class
-	hp           int
 	maxHP        int
-	mana         int
 	maxMana      int
 	strength     int
 	agility      int
@@ -21,14 +19,37 @@ type characteristics struct {
 
 type Character struct {
 	name  string
+	class Class
 	level int
 	xp    int
 	gold  int
+	hp    health.Health
+	mana  int
 	characteristics
 }
 
-func (c *Character) IsAlive() bool {
-	return c.hp > 0
+var characterCharacteristics = map[Class]characteristics{
+	Warrior: {
+		maxHP:        warriorMaxHP,
+		maxMana:      warriorMaxMana,
+		strength:     15,
+		agility:      8,
+		intelligence: 5,
+	},
+	Mage: {
+		maxHP:        mageMaxHP,
+		maxMana:      mageMaxMana,
+		strength:     5,
+		agility:      7,
+		intelligence: 15,
+	},
+	Rogue: {
+		maxHP:        rogueMaxHP,
+		maxMana:      rogueMaxMana,
+		strength:     10,
+		agility:      15,
+		intelligence: 8,
+	},
 }
 
 func New(name string, class Class) (Character, error) {
@@ -36,49 +57,20 @@ func New(name string, class Class) (Character, error) {
 	if len(name) == 0 {
 		return Character{}, ErrUnsupportedName
 	}
-	var chars characteristics
-	switch {
-	case strings.EqualFold(string(Warrior), string(class)):
-		chars = characteristics{
-			class:        Warrior,
-			hp:           warriorStartHP,
-			maxHP:        warriorStartHP,
-			mana:         WarriorStartMana,
-			maxMana:      WarriorStartMana,
-			strength:     15,
-			agility:      8,
-			intelligence: 5,
-		}
-	case strings.EqualFold(string(Mage), string(class)):
-		chars = characteristics{
-			class:        Mage,
-			hp:           mageStartHP,
-			maxHP:        mageStartHP,
-			mana:         MageStartMana,
-			maxMana:      MageStartMana,
-			strength:     5,
-			agility:      7,
-			intelligence: 15,
-		}
-	case strings.EqualFold(string(Rogue), string(class)):
-		chars = characteristics{
-			class:        Rogue,
-			hp:           rogueStartHP,
-			maxHP:        rogueStartHP,
-			mana:         RogueStartMana,
-			maxMana:      RogueStartMana,
-			strength:     10,
-			agility:      15,
-			intelligence: 8,
-		}
-	default:
+	stats, ok := characterCharacteristics[class]
+	if !ok {
 		return Character{}, ErrUnsupportedClass
 	}
-
+	hp, err := health.New(stats.maxHP)
+	if err != nil {
+		return Character{}, err
+	}
 	return Character{
 		name:            name,
+		class:           class,
+		hp:              hp,
+		mana:            stats.maxMana,
 		level:           StartLevel,
-		characteristics: chars,
+		characteristics: stats,
 	}, nil
-
 }
