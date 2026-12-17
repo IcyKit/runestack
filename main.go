@@ -36,7 +36,11 @@ func main() {
 		return
 	}
 
-	gm := game.New(reader, &player)
+	gm, err := game.New(reader, &player)
+	if err != nil {
+		fmt.Println("error:", err)
+		return
+	}
 	err = gm.Run()
 	if err != nil {
 		fmt.Println("error:", err)

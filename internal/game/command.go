@@ -21,6 +21,11 @@ func (g *Game) rest() {
 	fmt.Println()
 }
 
+func (g *Game) showInventory() {
+	fmt.Println(ui.RenderInventory(g.inventory))
+	fmt.Println()
+}
+
 func (g *Game) explore() (bool, error) {
 	enemyType := enemy.RandomType()
 	opponent, err := enemy.New(enemyType)

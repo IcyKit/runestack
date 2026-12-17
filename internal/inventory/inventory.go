@@ -5,6 +5,8 @@ import (
 	"terminal-rpg/internal/item"
 )
 
+const DefaultInventoryCapacity = 20
+
 type Inventory struct {
 	items    []item.Item
 	capacity int
