@@ -53,13 +53,13 @@ func (g *Game) giveStarterItems() error {
 }
 
 func (g *Game) Run() error {
+	ui.DrawMainScreen()
 	for {
-		fmt.Println(ui.RenderMenu())
-		fmt.Println()
 		command, err := ui.ReadCommand(g.reader)
 		if err != nil {
 			return err
 		}
+		ui.DrawMainScreen()
 		switch command {
 		case ui.Exit:
 			return nil
