@@ -34,3 +34,16 @@ func RenderRecapCard(c *character.Character, e *enemy.Enemy) string {
 	box.AddLine(fmt.Sprintf("%-*s%d/%d", DefaultLabelWidth, "HP:", c.HP(), c.MaxHP()))
 	return box.String()
 }
+
+func RenderLevelUpCard(snapshot, current *character.Character) string {
+	box := NewBox(DefaultCardWidth)
+	box.AddLine("LEVEL UP!")
+	box.AddSeparator()
+	box.AddLine(fmt.Sprintf("%-*s%d -> %d", DefaultLabelWidth, "Level:", snapshot.Level(), current.Level()))
+	box.AddLine(fmt.Sprintf("%-*s%+d", DefaultLabelWidth, "Max HP:", current.MaxHP()-snapshot.MaxHP()))
+	box.AddLine(fmt.Sprintf("%-*s%+d", DefaultLabelWidth, "Max Mana:", current.MaxMana()-snapshot.MaxMana()))
+	box.AddLine(fmt.Sprintf("%-*s%+d", DefaultLabelWidth, "Strength:", current.Strength()-snapshot.Strength()))
+	box.AddLine(fmt.Sprintf("%-*s%+d", DefaultLabelWidth, "Agility:", current.Agility()-snapshot.Agility()))
+	box.AddLine(fmt.Sprintf("%-*s%+d", DefaultLabelWidth, "Intelligence:", current.Intelligence()-snapshot.Intelligence()))
+	return box.String()
+}

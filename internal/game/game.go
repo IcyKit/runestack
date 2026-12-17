@@ -33,31 +33,17 @@ func (g *Game) Run() error {
 		case ui.Exit:
 			return nil
 		case ui.Character:
-			fmt.Println(ui.RenderCharacter(g.player))
-			fmt.Println()
+			g.showCharacter()
 		case ui.Explore:
-			enemyType := enemy.RandomType()
-			opponent, err := enemy.New(enemyType)
+			gameOver, err := g.explore()
 			if err != nil {
 				return err
 			}
-			if err := g.Battle(opponent); err != nil {
-				return err
-			}
-			if !g.player.IsAlive() {
-				fmt.Println("You are dead!")
+			if gameOver {
 				return nil
 			}
-			fmt.Println(ui.RenderRecapCard(g.player, opponent))
-			fmt.Println()
 		case ui.Rest:
-			err := g.player.Rest()
-			if err != nil {
-				fmt.Println("error:", err)
-				break
-			}
-			fmt.Println("You've rested!")
-			fmt.Println()
+			g.rest()
 		default:
 			fmt.Println("В разработке")
 		}
