@@ -1,6 +1,8 @@
 package health
 
-import "math"
+import (
+	"terminal-rpg/internal/safemath"
+)
 
 type Health struct {
 	current int
@@ -56,7 +58,7 @@ func (h *Health) IncreaseMaximum(amount int) error {
 	if amount < 0 {
 		return ErrNegativeAmount
 	}
-	if amount > math.MaxInt-h.maximum {
+	if safemath.WouldOverflow(amount, h.maximum) {
 		return ErrInvalidIncreaseAmount
 	}
 	h.maximum += amount

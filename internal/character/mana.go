@@ -6,6 +6,21 @@ const (
 	rogueMaxMana   int = 60
 )
 
+type mana struct {
+	current int
+	maximum int
+}
+
+func (c *Character) newMana(maxMana int) (mana, error) {
+	if maxMana < 0 {
+		return mana{}, ErrNegativeAmount
+	}
+	return mana{
+		current: maxMana,
+		maximum: maxMana,
+	}, nil
+}
+
 func (c *Character) SpendMana(amount int) error {
 	if amount < 0 {
 		return ErrNegativeAmount

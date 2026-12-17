@@ -1,6 +1,8 @@
 package character
 
-import "math"
+import (
+	"terminal-rpg/internal/safemath"
+)
 
 func (c *Character) SpendGold(amount int) error {
 	if amount < 0 {
@@ -18,7 +20,7 @@ func (c *Character) AddGold(amount int) error {
 	if amount < 0 {
 		return ErrNegativeAmount
 	}
-	if amount > math.MaxInt-c.gold {
+	if safemath.WouldOverflow(amount, c.gold) {
 		return ErrGoldOverflow
 	}
 	c.gold += amount

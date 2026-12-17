@@ -1,6 +1,8 @@
 package character
 
-import "math"
+import (
+	"terminal-rpg/internal/safemath"
+)
 
 const (
 	StartLevel int = 1
@@ -11,6 +13,7 @@ type statGrowth struct {
 	agility      int
 	intelligence int
 	maxHP        int
+	maxMana      int
 }
 
 type characteristics struct {
@@ -27,18 +30,21 @@ var charsStatGrowth = map[Class]statGrowth{
 		agility:      2,
 		intelligence: 1,
 		maxHP:        20,
+		maxMana:      5,
 	},
 	Mage: {
 		strength:     1,
 		agility:      1,
 		intelligence: 3,
 		maxHP:        10,
+		maxMana:      20,
 	},
 	Rogue: {
 		strength:     2,
 		agility:      3,
 		intelligence: 1,
 		maxHP:        15,
+		maxMana:      10,
 	},
 }
 
@@ -67,18 +73,20 @@ var characterCharacteristics = map[Class]characteristics{
 }
 
 func (c *Character) GainXP(amount int) error {
+	char := *c
 	if amount < 0 {
 		return ErrNegativeAmount
 	}
-	if amount > math.MaxInt-c.xp {
+	if safemath.WouldOverflow(amount, char.xp) {
 		return ErrXPOverflow
 	}
-	c.xp += amount
-	for c.xp >= c.XPForNextLevel() {
-		if err := c.levelUp(); err != nil {
+	char.xp += amount
+	for char.xp >= char.XPForNextLevel() {
+		if err := char.levelUp(); err != nil {
 			return err
 		}
 	}
+	*c = char
 	return nil
 }
 
@@ -102,18 +110,16 @@ func (c *Character) levelUp() error {
 	if c.xp < c.XPForNextLevel() {
 		return nil
 	}
-	char := *c
-
-	growth := charsStatGrowth[char.class]
-	char.strength += growth.strength
-	char.agility += growth.agility
-	char.intelligence += growth.intelligence
-	if err := char.hp.IncreaseMaximum(growth.maxHP); err != nil {
+	growth := charsStatGrowth[c.class]
+	if err := c.hp.IncreaseMaximum(growth.maxHP); err != nil {
 		return err
 	}
-	char.level++
-	char.xp -= c.XPForNextLevel()
+	c.xp -= c.XPForNextLevel()
+	c.strength += growth.strength
+	c.agility += growth.agility
+	c.intelligence += growth.intelligence
+	c.maxMana += growth.maxMana
+	c.level++
 
-	*c = char
 	return nil
 }
