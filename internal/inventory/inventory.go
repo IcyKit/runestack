@@ -57,9 +57,9 @@ func (i *Inventory) Capacity() int {
 }
 
 func (i *Inventory) IsEmpty() bool {
-	return len(i.items) == 0
+	return i.Len() == 0
 }
 
 func (i *Inventory) IsFull() bool {
-	return len(i.items) == i.capacity
+	return i.Len() == i.capacity
 }
