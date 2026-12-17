@@ -23,7 +23,7 @@ type Character struct {
 	gold  int
 	hp    health.Health
 	mana  mana
-	characteristics
+	attributes
 }
 
 func New(name string, class Class) (Character, error) {
@@ -44,12 +44,12 @@ func New(name string, class Class) (Character, error) {
 		return Character{}, err
 	}
 	return Character{
-		name:            name,
-		class:           class,
-		hp:              hp,
-		mana:            mana,
-		level:           StartLevel,
-		characteristics: stats,
+		name:       name,
+		class:      class,
+		hp:         hp,
+		mana:       mana,
+		level:      StartLevel,
+		attributes: stats.attributes,
 	}, nil
 }
 

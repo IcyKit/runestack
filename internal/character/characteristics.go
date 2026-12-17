@@ -8,67 +8,81 @@ const (
 	StartLevel int = 1
 )
 
-type statGrowth struct {
+type attributes struct {
 	strength     int
 	agility      int
 	intelligence int
-	maxHP        int
-	maxMana      int
+}
+
+type statGrowth struct {
+	attributes
+	maxHP   int
+	maxMana int
 }
 
 type characteristics struct {
-	maxHP        int
-	maxMana      int
-	strength     int
-	agility      int
-	intelligence int
+	attributes
+	maxHP   int
+	maxMana int
 }
 
 var charsStatGrowth = map[Class]statGrowth{
 	Warrior: {
-		strength:     3,
-		agility:      2,
-		intelligence: 1,
-		maxHP:        20,
-		maxMana:      5,
+		attributes: attributes{
+			strength:     3,
+			agility:      2,
+			intelligence: 1,
+		},
+		maxHP:   20,
+		maxMana: 5,
 	},
 	Mage: {
-		strength:     1,
-		agility:      1,
-		intelligence: 3,
-		maxHP:        10,
-		maxMana:      20,
+		attributes: attributes{
+			strength:     1,
+			agility:      1,
+			intelligence: 3,
+		},
+		maxHP:   10,
+		maxMana: 20,
 	},
 	Rogue: {
-		strength:     2,
-		agility:      3,
-		intelligence: 1,
-		maxHP:        15,
-		maxMana:      10,
+		attributes: attributes{
+			strength:     2,
+			agility:      3,
+			intelligence: 1,
+		},
+		maxHP:   15,
+		maxMana: 10,
 	},
 }
 
 var characterCharacteristics = map[Class]characteristics{
 	Warrior: {
-		maxHP:        warriorMaxHP,
-		maxMana:      warriorMaxMana,
-		strength:     15,
-		agility:      8,
-		intelligence: 5,
+		maxHP:   warriorMaxHP,
+		maxMana: warriorMaxMana,
+		attributes: attributes{
+			strength:     15,
+			agility:      8,
+			intelligence: 5,
+		},
 	},
 	Mage: {
-		maxHP:        mageMaxHP,
-		maxMana:      mageMaxMana,
-		strength:     5,
-		agility:      7,
-		intelligence: 15,
+		maxHP:   mageMaxHP,
+		maxMana: mageMaxMana,
+		attributes: attributes{
+			strength:     5,
+			agility:      7,
+			intelligence: 15,
+		},
 	},
 	Rogue: {
-		maxHP:        rogueMaxHP,
-		maxMana:      rogueMaxMana,
-		strength:     10,
-		agility:      15,
-		intelligence: 8,
+		maxHP:   rogueMaxHP,
+		maxMana: rogueMaxMana,
+		attributes: attributes{
+			strength:     10,
+			agility:      15,
+			intelligence: 8,
+		},
 	},
 }
 
@@ -114,11 +128,13 @@ func (c *Character) levelUp() error {
 	if err := c.hp.IncreaseMaximum(growth.maxHP); err != nil {
 		return err
 	}
+	if err := c.mana.increaseMaximum(growth.maxMana); err != nil {
+		return err
+	}
 	c.xp -= c.XPForNextLevel()
 	c.strength += growth.strength
 	c.agility += growth.agility
 	c.intelligence += growth.intelligence
-	c.maxMana += growth.maxMana
 	c.level++
 
 	return nil
