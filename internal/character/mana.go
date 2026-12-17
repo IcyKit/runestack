@@ -1,5 +1,7 @@
 package character
 
+import "terminal-rpg/internal/safemath"
+
 const (
 	warriorMaxMana int = 30
 	mageMaxMana    int = 150
@@ -11,7 +13,7 @@ type mana struct {
 	maximum int
 }
 
-func (c *Character) newMana(maxMana int) (mana, error) {
+func newMana(maxMana int) (mana, error) {
 	if maxMana < 0 {
 		return mana{}, ErrNegativeAmount
 	}
@@ -21,37 +23,54 @@ func (c *Character) newMana(maxMana int) (mana, error) {
 	}, nil
 }
 
-func (c *Character) SpendMana(amount int) error {
+func (m *mana) spend(amount int) error {
 	if amount < 0 {
 		return ErrNegativeAmount
 	}
+	if m.current < amount {
+		return ErrNotEnoughMana
+	}
+	m.current -= amount
+	return nil
+}
+
+func (m *mana) restore(amount int) error {
+	if amount < 0 {
+		return ErrNegativeAmount
+	}
+	m.current += min(amount, m.maximum-m.current)
+	return nil
+}
+
+func (m *mana) increaseMaximum(amount int) error {
+	if amount < 0 {
+		return ErrNegativeAmount
+	}
+	if safemath.WouldOverflow(amount, m.maximum) {
+		return ErrManaOverflow
+	}
+	m.maximum += amount
+	return nil
+}
+
+func (c *Character) SpendMana(amount int) error {
 	if !c.IsAlive() {
 		return ErrCharacterDead
 	}
-	if amount > c.mana {
-		return ErrNotEnoughMana
-	}
-
-	c.mana -= amount
-	return nil
+	return c.mana.spend(amount)
 }
 
 func (c *Character) RestoreMana(amount int) error {
-	if amount < 0 {
-		return ErrNegativeAmount
-	}
 	if !c.IsAlive() {
 		return ErrCharacterDead
 	}
-
-	c.mana += min(c.maxMana-c.mana, amount)
-	return nil
+	return c.mana.restore(amount)
 }
 
 func (c *Character) Mana() int {
-	return c.mana
+	return c.mana.current
 }
 
 func (c *Character) MaxMana() int {
-	return c.maxMana
+	return c.mana.maximum
 }

@@ -22,7 +22,7 @@ type Character struct {
 	xp    int
 	gold  int
 	hp    health.Health
-	mana  int
+	mana  mana
 	characteristics
 }
 
@@ -39,11 +39,15 @@ func New(name string, class Class) (Character, error) {
 	if err != nil {
 		return Character{}, err
 	}
+	mana, err := newMana(stats.maxMana)
+	if err != nil {
+		return Character{}, err
+	}
 	return Character{
 		name:            name,
 		class:           class,
 		hp:              hp,
-		mana:            stats.maxMana,
+		mana:            mana,
 		level:           StartLevel,
 		characteristics: stats,
 	}, nil

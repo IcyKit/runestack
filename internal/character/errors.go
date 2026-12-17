@@ -5,9 +5,11 @@ import "errors"
 var (
 	ErrCharacterDead    = errors.New("character dead")
 	ErrNegativeAmount   = errors.New("amount cannot be negative")
+	ErrMaximumOverflow  = errors.New("amount more than maximum stat")
 	ErrUnsupportedClass = errors.New("unsupported class")
 	ErrUnsupportedName  = errors.New("unsupported name")
 	ErrNotEnoughMana    = errors.New("not enough mana")
+	ErrManaOverflow     = errors.New("mana would overflow")
 	ErrNotEnoughGold    = errors.New("not enough gold")
 	ErrGoldOverflow     = errors.New("gold overflowed")
 	ErrXPOverflow       = errors.New("xp overflowed")
