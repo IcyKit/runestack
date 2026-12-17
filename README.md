@@ -2,7 +2,7 @@
 
 # RuneStack
 
-<img src="https://wsrv.nl/?url=https%3A%2F%2Fencrypted-tbn0.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcSB7kn2xCVT68HZcQiM54NG6gTaq4rRSYtBakFkroAJM7r66tHyKmoXEcs%26s%3D10&amp;w=1200&amp;h=300&amp;fit=cover" alt="Средневековый мир RuneStack" width="100%">
+<img src="https://wsrv.nl/?url=https%3A%2F%2Fcdn.80.lv%2Fapi%2Fupload%2Fcontent%2F9a%2Fimages%2F6784bc2b0a4ad%2Fwiden_1840x0.jpg&amp;w=1200&amp;h=220&amp;fit=cover" alt="Средневековый мир RuneStack" width="100%">
 
 **Терминальная RPG на Go**
 
