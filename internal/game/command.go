@@ -21,9 +21,41 @@ func (g *Game) rest() {
 	fmt.Println()
 }
 
-func (g *Game) showInventory() {
-	fmt.Println(ui.RenderInventory(g.inventory))
+func (g *Game) showInventory() error {
 	fmt.Println()
+	for {
+		fmt.Println(ui.RenderInventory(g.inventory))
+		fmt.Println()
+		choice, err := ui.ReadInventoryChoice(g.reader, g.inventory.Len())
+		if err != nil {
+			return err
+		}
+		if choice == 0 {
+			return nil
+		}
+		item, err := g.inventory.Get(choice - 1)
+		if err != nil {
+			return err
+		}
+		fmt.Println(ui.RenderItem(item))
+		action, err := ui.ReadItemAction(g.reader)
+		if err != nil {
+			return err
+		}
+		switch action {
+		case ui.Back:
+			continue
+		case ui.Use:
+			fmt.Println("В разработке")
+		case ui.Drop:
+			item, err := g.inventory.Remove(choice - 1)
+			if err != nil {
+				return err
+			}
+			fmt.Println("You dropped", item.Name())
+		}
+		fmt.Println()
+	}
 }
 
 func (g *Game) explore() (bool, error) {

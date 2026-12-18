@@ -30,56 +30,55 @@ func ReadClass(reader *bufio.Reader) (character.Class, error) {
 		character.Mage,
 		character.Rogue,
 	}
-
-	for {
-		fmt.Print("Выберите класс персонажа\n\n")
-		for i, v := range classes {
-			fmt.Printf("[%d] %s\n", i+1, v)
-		}
-		fmt.Printf("\nВаш выбор: ")
-		str, err := reader.ReadString('\n')
-		if err != nil {
-			return "", err
-		}
-		trimmedStr := strings.TrimSpace(str)
-		if trimmedStr == "" {
-			fmt.Println(character.ErrUnsupportedClass)
-			continue
-		}
-		number, err := strconv.Atoi(trimmedStr)
-		if err != nil {
-			fmt.Println(err)
-			continue
-		}
-		if number < 1 || number > len(classes) {
-			fmt.Println(character.ErrUnsupportedClass)
-			continue
-		}
-		return classes[number-1], nil
+	fmt.Println("Выберите ваш класс")
+	for i, v := range classes {
+		fmt.Printf("[%d] %s\n", i+1, v)
 	}
+	class, err := readNumber(reader, "Введите число: ", 1, len(classes))
+	if err != nil {
+		return "", err
+	}
+	return classes[class-1], nil
 }
 
 func ReadCommand(reader *bufio.Reader) (Command, error) {
+	command, err := readNumber(reader, "Введите команду: ", int(Exit), int(Rest))
+	if err != nil {
+		return Exit, err
+	}
+	return Command(command), nil
+}
+
+func readNumber(reader *bufio.Reader, prompt string, minValue, maxValue int) (int, error) {
 	for {
-		fmt.Print("Введите команду: ")
+		fmt.Print(prompt)
 		str, err := reader.ReadString('\n')
 		if err != nil {
 			return 0, err
 		}
 		trimmedStr := strings.TrimSpace(str)
 		if trimmedStr == "" {
-			fmt.Println(ErrUnsupportedCommand)
 			continue
 		}
-		command, err := strconv.Atoi(trimmedStr)
+		number, err := strconv.Atoi(trimmedStr)
 		if err != nil {
-			fmt.Println(err)
 			continue
 		}
-		if command < int(Exit) || command > int(Explore) {
-			fmt.Println(ErrUnsupportedCommand)
+		if number < minValue || number > maxValue {
 			continue
 		}
-		return Command(command), nil
+		return number, nil
 	}
+}
+
+func ReadInventoryChoice(reader *bufio.Reader, itemCount int) (int, error) {
+	return readNumber(reader, "Выберите предмет: ", 0, itemCount)
+}
+
+func ReadItemAction(reader *bufio.Reader) (ItemAction, error) {
+	action, err := readNumber(reader, "Действие: ", int(Back), int(Drop))
+	if err != nil {
+		return 0, err
+	}
+	return ItemAction(action), nil
 }

@@ -76,7 +76,10 @@ func (g *Game) Run() error {
 		case ui.Rest:
 			g.rest()
 		case ui.Inventory:
-			g.showInventory()
+			err := g.showInventory()
+			if err != nil {
+				return err
+			}
 		default:
 			fmt.Println("В разработке")
 		}

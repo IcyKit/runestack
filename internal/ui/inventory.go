@@ -17,5 +17,7 @@ func RenderInventory(inv *inventory.Inventory) string {
 	for i, v := range inv.Items() {
 		box.AddLine(fmt.Sprintf("[%d] %v", i+1, v.Name()))
 	}
+	box.AddSeparator()
+	box.AddLine("[0] Back")
 	return box.String()
 }
