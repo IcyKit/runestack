@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"terminal-rpg/internal/enemy"
+	"terminal-rpg/internal/item"
 	"terminal-rpg/internal/ui"
 )
 
@@ -19,6 +20,29 @@ func (g *Game) rest() {
 	}
 	fmt.Println("You've rested!")
 	fmt.Println()
+}
+
+func (g *Game) useItem(selectedItem item.Item) error {
+	switch selectedItem.Type() {
+	case item.HealthPotion:
+		if g.player.HP() == g.player.MaxHP() {
+			fmt.Println("Your HP is full")
+			return nil
+		}
+		playerHP := g.player.HP()
+		err := g.player.Heal(30)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("You restored %d HP", g.player.HP()-playerHP)
+	case item.ManaPotion:
+		fmt.Println("Mana potion")
+	case item.Elixir:
+		fmt.Println("Elixir")
+	default:
+		fmt.Println("Unknown")
+	}
+	return nil
 }
 
 func (g *Game) showInventory() error {
@@ -46,7 +70,10 @@ func (g *Game) showInventory() error {
 		case ui.Back:
 			continue
 		case ui.Use:
-			fmt.Println("В разработке")
+			err := g.useItem(item)
+			if err != nil {
+				return err
+			}
 		case ui.Drop:
 			item, err := g.inventory.Remove(choice - 1)
 			if err != nil {
