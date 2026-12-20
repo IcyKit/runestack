@@ -54,10 +54,10 @@ func New(name string, class Class) (Character, error) {
 }
 
 func (c *Character) Rest() error {
-	if err := c.Heal(c.MaxHP() * 25 / 100); err != nil {
+	if _, err := c.Heal(c.MaxHP() * 25 / 100); err != nil {
 		return err
 	}
-	if err := c.RestoreMana(c.MaxMana() * 40 / 100); err != nil {
+	if _, err := c.RestoreMana(c.MaxMana() * 40 / 100); err != nil {
 		return err
 	}
 	return nil

@@ -1,6 +1,8 @@
 package character
 
-import "terminal-rpg/internal/safemath"
+import (
+	"terminal-rpg/internal/safemath"
+)
 
 const (
 	warriorMaxMana int = 30
@@ -34,12 +36,13 @@ func (m *mana) spend(amount int) error {
 	return nil
 }
 
-func (m *mana) restore(amount int) error {
+func (m *mana) restore(amount int) (int, error) {
 	if amount < 0 {
-		return ErrNegativeAmount
+		return 0, ErrNegativeAmount
 	}
-	m.current += min(amount, m.maximum-m.current)
-	return nil
+	restoreAmount := min(amount, m.maximum-m.current)
+	m.current += restoreAmount
+	return restoreAmount, nil
 }
 
 func (m *mana) increaseMaximum(amount int) error {
@@ -60,9 +63,9 @@ func (c *Character) SpendMana(amount int) error {
 	return c.mana.spend(amount)
 }
 
-func (c *Character) RestoreMana(amount int) error {
+func (c *Character) RestoreMana(amount int) (int, error) {
 	if !c.IsAlive() {
-		return ErrCharacterDead
+		return 0, ErrCharacterDead
 	}
 	return c.mana.restore(amount)
 }

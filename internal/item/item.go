@@ -13,6 +13,7 @@ type Item struct {
 	description string
 	price       int
 	itemType    Type
+	effect      Effect
 }
 
 var items = map[Type]Item{
@@ -21,18 +22,29 @@ var items = map[Type]Item{
 		price:       15,
 		description: "Recover HP",
 		itemType:    HealthPotion,
+		effect: Effect{
+			healthRestore: 30,
+		},
 	},
 	ManaPotion: {
 		name:        "Mana Potion",
 		price:       15,
 		description: "Recover mana",
 		itemType:    ManaPotion,
+		effect: Effect{
+
+			manaRestore: 30,
+		},
 	},
 	Elixir: {
 		name:        "Elixir",
 		price:       40,
 		description: "Recover HP and Mana",
 		itemType:    Elixir,
+		effect: Effect{
+			healthRestore: 30,
+			manaRestore:   30,
+		},
 	},
 }
 
@@ -58,4 +70,8 @@ func (i Item) Price() int {
 
 func (i Item) Type() Type {
 	return i.itemType
+}
+
+func (i Item) Effect() Effect {
+	return i.effect
 }

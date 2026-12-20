@@ -42,16 +42,17 @@ func (h *Health) TakeDamage(dmg int) error {
 	return nil
 }
 
-func (h *Health) Heal(amount int) error {
+func (h *Health) Heal(amount int) (int, error) {
 	if amount < 0 {
-		return ErrInvalidHealAmount
+		return 0, ErrInvalidHealAmount
 	}
 	if !h.IsAlive() {
-		return ErrDead
+		return 0, ErrDead
 	}
 
-	h.current += min(h.maximum-h.current, amount)
-	return nil
+	healAmount := min(h.maximum-h.current, amount)
+	h.current += healAmount
+	return healAmount, nil
 }
 
 func (h *Health) IncreaseMaximum(amount int) error {

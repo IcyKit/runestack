@@ -22,27 +22,53 @@ func (g *Game) rest() {
 	fmt.Println()
 }
 
-func (g *Game) useItem(selectedItem item.Item) error {
+func (g *Game) useItem(selectedItem item.Item) (bool, error) {
+	effect := selectedItem.Effect()
 	switch selectedItem.Type() {
 	case item.HealthPotion:
-		if g.player.HP() == g.player.MaxHP() {
-			fmt.Println("Your HP is full")
-			return nil
-		}
-		playerHP := g.player.HP()
-		err := g.player.Heal(30)
+		healAmount, err := g.player.Heal(effect.HealthRestore())
 		if err != nil {
-			return err
+			return false, err
 		}
-		fmt.Printf("You restored %d HP", g.player.HP()-playerHP)
+		if healAmount == 0 {
+			fmt.Println("Your HP is full")
+			return false, nil
+		}
+		fmt.Printf("You restored %d HP\n", healAmount)
+		return true, nil
 	case item.ManaPotion:
-		fmt.Println("Mana potion")
+		restoreAmount, err := g.player.RestoreMana(effect.ManaRestore())
+		if err != nil {
+			return false, err
+		}
+		if restoreAmount == 0 {
+			fmt.Println("Your Mana is full")
+			return false, nil
+		}
+		fmt.Printf("You restored %d mana\n", restoreAmount)
+		return true, nil
 	case item.Elixir:
-		fmt.Println("Elixir")
+		player := *g.player
+		healAmount, err := player.Heal(effect.HealthRestore())
+		if err != nil {
+			return false, err
+		}
+
+		restoreAmount, err := player.RestoreMana(effect.ManaRestore())
+		if err != nil {
+			return false, err
+		}
+		if healAmount == 0 && restoreAmount == 0 {
+			fmt.Println("Your HP and Mana are full")
+			return false, nil
+		}
+		fmt.Printf("You restored %d HP and %d mana\n", healAmount, restoreAmount)
+		*g.player = player
+		return true, nil
 	default:
 		fmt.Println("Unknown")
+		return false, nil
 	}
-	return nil
 }
 
 func (g *Game) showInventory() error {
@@ -70,7 +96,14 @@ func (g *Game) showInventory() error {
 		case ui.Back:
 			continue
 		case ui.Use:
-			err := g.useItem(item)
+			used, err := g.useItem(item)
+			if err != nil {
+				return err
+			}
+			if !used {
+				continue
+			}
+			_, err = g.inventory.Remove(choice - 1)
 			if err != nil {
 				return err
 			}

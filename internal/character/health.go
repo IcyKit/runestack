@@ -10,7 +10,7 @@ func (c *Character) TakeDamage(dmg int) error {
 	return c.hp.TakeDamage(dmg)
 }
 
-func (c *Character) Heal(amount int) error {
+func (c *Character) Heal(amount int) (int, error) {
 	return c.hp.Heal(amount)
 }
 
