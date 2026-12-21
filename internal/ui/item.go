@@ -36,8 +36,22 @@ func RenderItem(item item.Item) string {
 	box := NewBox(DefaultCardWidth)
 	box.AddLine(item.Name())
 	box.AddSeparator()
+
 	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Description:", item.Description()))
 	box.AddLine(fmt.Sprintf("%-*s%d gold", DefaultLabelWidth, "Price:", item.Price()))
+
+	box.AddSeparator()
+
+	healthRestore := item.Effect().HealthRestore()
+	manaRestore := item.Effect().ManaRestore()
+
+	if healthRestore != 0 {
+		box.AddLine(fmt.Sprintf("%-*s+%d HP", DefaultLabelWidth, "Health:", healthRestore))
+	}
+	if manaRestore != 0 {
+		box.AddLine(fmt.Sprintf("%-*s+%d MP", DefaultLabelWidth, "Mana:", manaRestore))
+	}
+
 	box.AddSeparator()
 	for _, action := range actions {
 		box.AddLine(fmt.Sprintf("[%d] %s", action, action))

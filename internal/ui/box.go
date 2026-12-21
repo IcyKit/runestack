@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"strings"
+	"unicode/utf8"
 )
 
 type Box struct {
@@ -20,9 +21,24 @@ func NewBox(width int) *Box {
 }
 
 func (b *Box) AddLine(text string) {
-	content := RenderContentLine(text, b.width)
-	b.builder.WriteString(content)
-	b.builder.WriteByte('\n')
+	var content string
+	contentWidth := b.width - 2
+	if utf8.RuneCountInString(text) <= contentWidth {
+		content = RenderContentLine(text, b.width)
+		b.builder.WriteString(content)
+		b.builder.WriteByte('\n')
+	} else {
+		strs := wrapText(text, contentWidth)
+		for _, s := range strs {
+			content = RenderContentLine(s, b.width)
+			b.builder.WriteString(content)
+			b.builder.WriteByte('\n')
+		}
+	}
+}
+
+func (b *Box) AddField() {
+
 }
 
 func (b *Box) AddSeparator() {

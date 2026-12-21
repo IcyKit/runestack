@@ -23,52 +23,25 @@ func (g *Game) rest() {
 }
 
 func (g *Game) useItem(selectedItem item.Item) (bool, error) {
+	p := *g.player
 	effect := selectedItem.Effect()
-	switch selectedItem.Type() {
-	case item.HealthPotion:
-		healAmount, err := g.player.Heal(effect.HealthRestore())
-		if err != nil {
-			return false, err
-		}
-		if healAmount == 0 {
-			fmt.Println("Your HP is full")
-			return false, nil
-		}
-		fmt.Printf("You restored %d HP\n", healAmount)
-		return true, nil
-	case item.ManaPotion:
-		restoreAmount, err := g.player.RestoreMana(effect.ManaRestore())
-		if err != nil {
-			return false, err
-		}
-		if restoreAmount == 0 {
-			fmt.Println("Your Mana is full")
-			return false, nil
-		}
-		fmt.Printf("You restored %d mana\n", restoreAmount)
-		return true, nil
-	case item.Elixir:
-		player := *g.player
-		healAmount, err := player.Heal(effect.HealthRestore())
-		if err != nil {
-			return false, err
-		}
-
-		restoreAmount, err := player.RestoreMana(effect.ManaRestore())
-		if err != nil {
-			return false, err
-		}
-		if healAmount == 0 && restoreAmount == 0 {
-			fmt.Println("Your HP and Mana are full")
-			return false, nil
-		}
-		fmt.Printf("You restored %d HP and %d mana\n", healAmount, restoreAmount)
-		*g.player = player
-		return true, nil
-	default:
-		fmt.Println("Unknown")
+	healAmount := effect.HealthRestore()
+	manaAmount := effect.ManaRestore()
+	healRestored, err := p.Heal(healAmount)
+	if err != nil {
+		return false, err
+	}
+	manaRestored, err := p.RestoreMana(manaAmount)
+	if err != nil {
+		return false, err
+	}
+	msg := ui.FormatRestoredStats(healRestored, manaRestored)
+	fmt.Println(msg)
+	if healRestored == 0 && manaRestored == 0 {
 		return false, nil
 	}
+	*g.player = p
+	return true, nil
 }
 
 func (g *Game) showInventory() error {

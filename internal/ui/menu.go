@@ -2,7 +2,7 @@ package ui
 
 import "fmt"
 
-const DefaultLabelWidth = 15
+const DefaultLabelWidth = 14
 const DefaultCardWidth = 35
 
 func PrintStartText() {

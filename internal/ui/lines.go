@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"strings"
+	"unicode/utf8"
 )
 
 const (
@@ -26,4 +27,28 @@ func RenderContentLine(text string, width int) string {
 		return ""
 	}
 	return fmt.Sprintf("│ %-*s │", width-2, text)
+}
+
+func wrapText(text string, maxWidth int) []string {
+	lines := []string{}
+	var currentLine string
+	words := strings.Fields(text)
+	for _, word := range words {
+		if currentLine == "" {
+			currentLine += word
+			continue
+		}
+		candidate := currentLine + " " + word
+		candidateLen := utf8.RuneCountInString(candidate)
+		if candidateLen <= maxWidth {
+			currentLine = candidate
+			continue
+		}
+		lines = append(lines, currentLine)
+		currentLine = word
+	}
+	if currentLine != "" {
+		lines = append(lines, currentLine)
+	}
+	return lines
 }
