@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"terminal-rpg/internal/character"
 	"terminal-rpg/internal/enemy"
+	"terminal-rpg/internal/item"
 )
 
 func RenderCharacter(c *character.Character) string {
@@ -24,7 +25,7 @@ func RenderCharacter(c *character.Character) string {
 	return box.String()
 }
 
-func RenderRecapCard(c *character.Character, e *enemy.Enemy) string {
+func RenderRecapCard(c *character.Character, e *enemy.Enemy, collected []item.Item) string {
 	box := NewBox(DefaultCardWidth)
 	box.AddLine("VICTORY")
 	box.AddSeparator()
@@ -32,6 +33,13 @@ func RenderRecapCard(c *character.Character, e *enemy.Enemy) string {
 	box.AddLine(fmt.Sprintf("%-*s%+d", DefaultLabelWidth, "XP gained:", e.XPReward()))
 	box.AddLine(fmt.Sprintf("%-*s%+d", DefaultLabelWidth, "Gold gained:", e.GoldReward()))
 	box.AddLine(fmt.Sprintf("%-*s%d/%d", DefaultLabelWidth, "HP:", c.HP(), c.MaxHP()))
+	if len(collected) != 0 {
+		box.AddSeparator()
+		box.AddLine("LOOT")
+		for _, loot := range collected {
+			box.AddLine(fmt.Sprintf("+ %s", loot.Name()))
+		}
+	}
 	return box.String()
 }
 

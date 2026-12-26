@@ -48,3 +48,14 @@ func (d Drop) roll() bool {
 	randNum := rand.IntN(100)
 	return d.chance > randNum
 }
+
+func Generate(enemyType enemy.Type) []item.Type {
+	var result []item.Type
+	drops := lootMap[enemyType]
+	for _, drop := range drops {
+		if drop.roll() {
+			result = append(result, drop.itemType)
+		}
+	}
+	return result
+}

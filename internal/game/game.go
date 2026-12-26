@@ -2,12 +2,14 @@ package game
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"terminal-rpg/internal/character"
 	"terminal-rpg/internal/combat"
 	"terminal-rpg/internal/enemy"
 	"terminal-rpg/internal/inventory"
 	"terminal-rpg/internal/item"
+	"terminal-rpg/internal/loot"
 	"terminal-rpg/internal/ui"
 )
 
@@ -87,12 +89,36 @@ func (g *Game) Run() error {
 	}
 }
 
-func (g *Game) Battle(opponent *enemy.Enemy) error {
+func (g *Game) Battle(opponent *enemy.Enemy) ([]item.Item, error) {
 	if err := combat.Fight(g.player, opponent); err != nil {
-		return err
+		return nil, err
 	}
-	if g.player.IsAlive() {
-		return g.player.ReceiveReward(opponent.XPReward(), opponent.GoldReward())
+	if !g.player.IsAlive() {
+		return nil, nil
 	}
-	return nil
+	if err := g.player.ReceiveReward(opponent.XPReward(), opponent.GoldReward()); err != nil {
+		return nil, err
+	}
+	return g.collectLoot(opponent.Type())
+
+}
+
+func (g *Game) collectLoot(enemyType enemy.Type) ([]item.Item, error) {
+	looted := loot.Generate(enemyType)
+	var collected []item.Item
+	for _, itemType := range looted {
+		newItem, err := item.New(itemType)
+		if err != nil {
+			return collected, err
+		}
+		err = g.inventory.Add(newItem)
+		if err != nil {
+			if errors.Is(err, inventory.ErrInventoryFull) {
+				break
+			}
+			return collected, err
+		}
+		collected = append(collected, newItem)
+	}
+	return collected, nil
 }

@@ -99,7 +99,8 @@ func (g *Game) explore() (bool, error) {
 	}
 	player := *g.player
 	lvlBefore := player.Level()
-	if err := g.Battle(opponent); err != nil {
+	loot, err := g.Battle(opponent)
+	if err != nil {
 		return false, err
 	}
 	if !g.player.IsAlive() {
@@ -107,7 +108,7 @@ func (g *Game) explore() (bool, error) {
 		return true, nil
 	}
 	lvlAfter := g.player.Level()
-	fmt.Println(ui.RenderRecapCard(g.player, opponent))
+	fmt.Println(ui.RenderRecapCard(g.player, opponent, loot))
 	if lvlAfter > lvlBefore {
 		fmt.Println()
 		fmt.Println(ui.RenderLevelUpCard(&player, g.player))
