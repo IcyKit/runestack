@@ -7,8 +7,8 @@ import (
 	"terminal-rpg/internal/item"
 )
 
-func equipmentName(selectedItem item.Item, isEquiped bool) string {
-	if !isEquiped {
+func equipmentName(selectedItem item.Item, isEquipped bool) string {
+	if !isEquipped {
 		return "Empty"
 	}
 	return selectedItem.Name()
