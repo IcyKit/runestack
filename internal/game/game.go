@@ -69,7 +69,10 @@ func (g *Game) Run() error {
 		case ui.Exit:
 			return nil
 		case ui.Character:
-			g.showCharacter()
+			err := g.showCharacter()
+			if err != nil {
+				return err
+			}
 		case ui.Explore:
 			gameOver, err := g.explore()
 			if err != nil {
@@ -123,4 +126,18 @@ func (g *Game) collectLoot(enemyType enemy.Type) ([]item.Item, error) {
 		collected = append(collected, newItem)
 	}
 	return collected, nil
+}
+
+func (g *Game) unequipItem(category item.Category) error {
+	p := *g.player
+	unequippedItem, err := p.Unequip(category)
+	if err != nil {
+		return err
+	}
+	err = g.inventory.Add(unequippedItem)
+	if err != nil {
+		return err
+	}
+	*g.player = p
+	return nil
 }

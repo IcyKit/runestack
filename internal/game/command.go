@@ -5,13 +5,44 @@ import (
 	"fmt"
 	"terminal-rpg/internal/character"
 	"terminal-rpg/internal/enemy"
+	"terminal-rpg/internal/inventory"
 	"terminal-rpg/internal/item"
 	"terminal-rpg/internal/ui"
 )
 
-func (g *Game) showCharacter() {
-	fmt.Println(ui.RenderCharacter(g.player))
-	fmt.Println()
+func (g *Game) showCharacter() error {
+	for {
+		fmt.Println(ui.RenderCharacter(g.player))
+		fmt.Println()
+		choice, err := ui.ReadCharacterAction(g.reader)
+		if err != nil {
+			return err
+		}
+		var category item.Category
+		switch choice {
+		case ui.CharacterBack:
+			return nil
+		case ui.UnequipWeapon:
+			category = item.Weapon
+		case ui.UnequipArmor:
+			category = item.Armor
+		default:
+			continue
+		}
+
+		err = g.unequipItem(category)
+		if err != nil {
+			if errors.Is(err, character.ErrSlotEmpty) {
+				fmt.Println(character.ErrSlotEmpty)
+				continue
+			}
+			if errors.Is(err, inventory.ErrInventoryFull) {
+				fmt.Println(inventory.ErrInventoryFull)
+				continue
+			}
+			return err
+		}
+	}
 }
 
 func (g *Game) rest() {

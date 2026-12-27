@@ -7,7 +7,11 @@ const (
 )
 
 func (c *Character) TakeDamage(dmg int) error {
-	return c.hp.TakeDamage(dmg)
+	if dmg < 0 {
+		return ErrNegativeAmount
+	}
+	finalDamage := max(0, dmg-c.Defense())
+	return c.hp.TakeDamage(finalDamage)
 }
 
 func (c *Character) Heal(amount int) (int, error) {

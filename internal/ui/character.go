@@ -7,6 +7,27 @@ import (
 	"terminal-rpg/internal/item"
 )
 
+type CharacterAction int
+
+const (
+	CharacterBack CharacterAction = iota
+	UnequipWeapon
+	UnequipArmor
+)
+
+func (action CharacterAction) String() string {
+	switch action {
+	case CharacterBack:
+		return "Back"
+	case UnequipArmor:
+		return "Unequip armor"
+	case UnequipWeapon:
+		return "Unequip weapon"
+	default:
+		return "Unknown"
+	}
+}
+
 func equipmentName(selectedItem item.Item, isEquipped bool) string {
 	if !isEquipped {
 		return "Empty"
@@ -15,6 +36,12 @@ func equipmentName(selectedItem item.Item, isEquipped bool) string {
 }
 
 func RenderCharacter(c *character.Character) string {
+	var actions = []CharacterAction{
+		UnequipWeapon,
+		UnequipArmor,
+		CharacterBack,
+	}
+
 	box := NewBox(DefaultCardWidth)
 	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Name:", c.Name()))
 	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Class:", c.Class()))
@@ -34,7 +61,15 @@ func RenderCharacter(c *character.Character) string {
 	equipName = equipmentName(c.Equipment().Armor())
 	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Armor:", equipName))
 	box.AddSeparator()
+	box.AddLine("COMBAT")
+	box.AddLine(fmt.Sprintf("%-*s%d", DefaultLabelWidth, "Attack:", c.AttackPower()))
+	box.AddLine(fmt.Sprintf("%-*s%d", DefaultLabelWidth, "Defense:", c.Defense()))
+	box.AddSeparator()
 	box.AddLine(fmt.Sprintf("%-*s%d", DefaultLabelWidth, "Gold:", c.Gold()))
+	box.AddSeparator()
+	for _, action := range actions {
+		box.AddLine(fmt.Sprintf("[%d] %s", action, action))
+	}
 	return box.String()
 }
 

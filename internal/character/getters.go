@@ -33,5 +33,8 @@ func (c *Character) Gold() int {
 }
 
 func (c *Character) AttackPower() int {
-	return c.strength
+	if c.equipment.weapon == nil {
+		return c.strength
+	}
+	return c.strength + c.equipment.weapon.EquipmentStats().Attack()
 }

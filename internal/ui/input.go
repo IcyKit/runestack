@@ -87,3 +87,12 @@ func ReadItemAction(reader *bufio.Reader, category item.Category) (ItemAction, e
 	}
 	return ItemAction(rawAction), nil
 }
+
+func ReadCharacterAction(reader *bufio.Reader) (CharacterAction, error) {
+	rawAction, err := readNumber(reader, "Действие: ", int(CharacterBack), int(UnequipArmor))
+	if err != nil {
+		return 0, err
+	}
+
+	return CharacterAction(rawAction), nil
+}

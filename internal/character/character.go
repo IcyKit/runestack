@@ -63,3 +63,11 @@ func (c *Character) Rest() error {
 	}
 	return nil
 }
+
+func (c *Character) Defense() int {
+	armor, equipped := c.Equipment().Armor()
+	if !equipped {
+		return 0
+	}
+	return armor.EquipmentStats().Defense()
+}
