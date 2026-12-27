@@ -1,7 +1,9 @@
 package game
 
 import (
+	"errors"
 	"fmt"
+	"terminal-rpg/internal/character"
 	"terminal-rpg/internal/enemy"
 	"terminal-rpg/internal/item"
 	"terminal-rpg/internal/ui"
@@ -56,12 +58,13 @@ func (g *Game) showInventory() error {
 		if choice == 0 {
 			return nil
 		}
-		item, err := g.inventory.Get(choice - 1)
+		idx := choice - 1
+		item, err := g.inventory.Get(idx)
 		if err != nil {
 			return err
 		}
 		fmt.Println(ui.RenderItem(item))
-		action, err := ui.ReadItemAction(g.reader)
+		action, err := ui.ReadItemAction(g.reader, item.Category())
 		if err != nil {
 			return err
 		}
@@ -76,16 +79,30 @@ func (g *Game) showInventory() error {
 			if !used {
 				continue
 			}
-			_, err = g.inventory.Remove(choice - 1)
+			_, err = g.inventory.Remove(idx)
 			if err != nil {
 				return err
 			}
 		case ui.Drop:
-			item, err := g.inventory.Remove(choice - 1)
+			item, err := g.inventory.Remove(idx)
 			if err != nil {
 				return err
 			}
 			fmt.Println("You dropped", item.Name())
+		case ui.Equip:
+			err := g.player.Equip(item)
+			if err != nil {
+				if errors.Is(err, character.ErrSlotOccupied) {
+					fmt.Println(err)
+					continue
+				}
+				return err
+			}
+			_, err = g.inventory.Remove(idx)
+			if err != nil {
+				return err
+			}
+			fmt.Println("You successfully equiped item!")
 		}
 		fmt.Println()
 	}

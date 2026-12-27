@@ -6,14 +6,26 @@ const (
 	HealthPotion Type = "health_potion"
 	ManaPotion   Type = "mana_potion"
 	Elixir       Type = "elixir"
+	IronSword    Type = "iron_sword"
+	LeatherArmor Type = "leather_armor"
+)
+
+type Category string
+
+const (
+	Consumable Category = "consumable"
+	Weapon     Category = "weapon"
+	Armor      Category = "armor"
 )
 
 type Item struct {
-	name        string
-	description string
-	price       int
-	itemType    Type
-	effect      Effect
+	name           string
+	description    string
+	price          int
+	itemType       Type
+	effect         Effect
+	category       Category
+	equipmentStats EquipmentStats
 }
 
 var items = map[Type]Item{
@@ -25,6 +37,7 @@ var items = map[Type]Item{
 		effect: Effect{
 			healthRestore: 30,
 		},
+		category: Consumable,
 	},
 	ManaPotion: {
 		name:        "Mana Potion",
@@ -35,6 +48,7 @@ var items = map[Type]Item{
 
 			manaRestore: 30,
 		},
+		category: Consumable,
 	},
 	Elixir: {
 		name:        "Elixir",
@@ -45,6 +59,27 @@ var items = map[Type]Item{
 			healthRestore: 30,
 			manaRestore:   30,
 		},
+		category: Consumable,
+	},
+	IronSword: {
+		name:        "Iron Sword",
+		price:       50,
+		description: "Basic iron sword",
+		itemType:    IronSword,
+		equipmentStats: EquipmentStats{
+			attack: 5,
+		},
+		category: Weapon,
+	},
+	LeatherArmor: {
+		name:        "Leather Armor",
+		price:       40,
+		description: "Armor made from leather",
+		itemType:    LeatherArmor,
+		equipmentStats: EquipmentStats{
+			defense: 3,
+		},
+		category: Armor,
 	},
 }
 
@@ -74,4 +109,12 @@ func (i Item) Type() Type {
 
 func (i Item) Effect() Effect {
 	return i.effect
+}
+
+func (i Item) Category() Category {
+	return i.category
+}
+
+func (i Item) EquipmentStats() EquipmentStats {
+	return i.equipmentStats
 }

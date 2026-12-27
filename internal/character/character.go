@@ -16,13 +16,14 @@ const (
 const NextLevelRate = 100
 
 type Character struct {
-	name  string
-	class Class
-	level int
-	xp    int
-	gold  int
-	hp    health.Health
-	mana  mana
+	name      string
+	class     Class
+	level     int
+	xp        int
+	gold      int
+	hp        health.Health
+	mana      mana
+	equipment Equipment
 	attributes
 }
 

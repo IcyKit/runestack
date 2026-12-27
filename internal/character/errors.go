@@ -13,4 +13,8 @@ var (
 	ErrNotEnoughGold    = errors.New("not enough gold")
 	ErrGoldOverflow     = errors.New("gold overflowed")
 	ErrXPOverflow       = errors.New("xp overflowed")
+	ErrEquipCategory    = errors.New("equip not wearable")
+	ErrUnsupportedEquip = errors.New("unsupported equip category")
+	ErrSlotOccupied     = errors.New("slot already occupied")
+	ErrSlotEmpty        = errors.New("slot is empty")
 )

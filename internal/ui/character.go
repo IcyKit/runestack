@@ -7,6 +7,13 @@ import (
 	"terminal-rpg/internal/item"
 )
 
+func equipmentName(selectedItem item.Item, isEquiped bool) string {
+	if !isEquiped {
+		return "Empty"
+	}
+	return selectedItem.Name()
+}
+
 func RenderCharacter(c *character.Character) string {
 	box := NewBox(DefaultCardWidth)
 	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Name:", c.Name()))
@@ -20,6 +27,12 @@ func RenderCharacter(c *character.Character) string {
 	box.AddLine(fmt.Sprintf("%-*s%d", DefaultLabelWidth, "Strength:", c.Strength()))
 	box.AddLine(fmt.Sprintf("%-*s%d", DefaultLabelWidth, "Agility:", c.Agility()))
 	box.AddLine(fmt.Sprintf("%-*s%d", DefaultLabelWidth, "Intelligence:", c.Intelligence()))
+	box.AddSeparator()
+	box.AddLine("EQUIPMENT")
+	equipName := equipmentName(c.Equipment().Weapon())
+	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Weapon:", equipName))
+	equipName = equipmentName(c.Equipment().Armor())
+	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Armor:", equipName))
 	box.AddSeparator()
 	box.AddLine(fmt.Sprintf("%-*s%d", DefaultLabelWidth, "Gold:", c.Gold()))
 	return box.String()

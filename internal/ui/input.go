@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 	"terminal-rpg/internal/character"
+	"terminal-rpg/internal/item"
 )
 
 func ReadName(reader *bufio.Reader) (string, error) {
@@ -75,10 +76,14 @@ func ReadInventoryChoice(reader *bufio.Reader, itemCount int) (int, error) {
 	return readNumber(reader, "Выберите предмет: ", 0, itemCount)
 }
 
-func ReadItemAction(reader *bufio.Reader) (ItemAction, error) {
-	action, err := readNumber(reader, "Действие: ", int(Back), int(Drop))
+func ReadItemAction(reader *bufio.Reader, category item.Category) (ItemAction, error) {
+	rawAction, err := readNumber(reader, "Действие: ", int(Back), int(Drop))
 	if err != nil {
 		return 0, err
 	}
-	return ItemAction(action), nil
+
+	if rawAction == 1 {
+		return primaryAction(category), nil
+	}
+	return ItemAction(rawAction), nil
 }

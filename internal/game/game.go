@@ -41,6 +41,8 @@ func (g *Game) giveStarterItems() error {
 		item.HealthPotion,
 		item.ManaPotion,
 		item.Elixir,
+		item.IronSword,
+		item.LeatherArmor,
 	}
 	for _, itemType := range startItems {
 		createdItem, err := item.New(itemType)
