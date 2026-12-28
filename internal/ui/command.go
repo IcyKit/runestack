@@ -7,5 +7,6 @@ const (
 	Character
 	Explore
 	Inventory
+	Shop
 	Rest
 )

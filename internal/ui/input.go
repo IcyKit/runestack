@@ -77,13 +77,15 @@ func ReadInventoryChoice(reader *bufio.Reader, itemCount int) (int, error) {
 }
 
 func ReadItemAction(reader *bufio.Reader, category item.Category) (ItemAction, error) {
-	rawAction, err := readNumber(reader, "Действие: ", int(Back), int(Drop))
+	rawAction, err := readNumber(reader, "Действие: ", Back.Key(), Sell.Key())
 	if err != nil {
 		return 0, err
 	}
-
 	if rawAction == 1 {
 		return primaryAction(category), nil
+	}
+	if rawAction == Sell.Key() {
+		return Sell, nil
 	}
 	return ItemAction(rawAction), nil
 }

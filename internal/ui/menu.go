@@ -21,6 +21,7 @@ func RenderMenu() string {
 	box.AddLine(fmt.Sprintf("[%d] Character", Character))
 	box.AddLine(fmt.Sprintf("[%d] Explore", Explore))
 	box.AddLine(fmt.Sprintf("[%d] Inventory", Inventory))
+	box.AddLine(fmt.Sprintf("[%d] Shop", Shop))
 	box.AddLine(fmt.Sprintf("[%d] Rest", Rest))
 	box.AddLine(fmt.Sprintf("[%d] Exit", Exit))
 	return box.String()

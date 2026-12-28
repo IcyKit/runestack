@@ -88,6 +88,11 @@ func (g *Game) Run() error {
 			if err != nil {
 				return err
 			}
+		case ui.Shop:
+			err := g.showShop()
+			if err != nil {
+				return err
+			}
 		default:
 			fmt.Println("В разработке")
 		}

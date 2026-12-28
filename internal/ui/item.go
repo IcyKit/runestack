@@ -12,6 +12,7 @@ const (
 	Use
 	Drop
 	Equip
+	Sell
 )
 
 func (a ItemAction) String() string {
@@ -20,6 +21,8 @@ func (a ItemAction) String() string {
 		return "Use"
 	case Drop:
 		return "Drop"
+	case Sell:
+		return "Sell"
 	case Back:
 		return "Back"
 	case Equip:
@@ -37,6 +40,8 @@ func (action ItemAction) Key() int {
 		return 1
 	case Drop:
 		return 2
+	case Sell:
+		return 3
 	default:
 		return 0
 	}
@@ -60,6 +65,7 @@ func RenderItem(selectedItem item.Item) string {
 	actions := []ItemAction{
 		mainAction,
 		Drop,
+		Sell,
 		Back,
 	}
 

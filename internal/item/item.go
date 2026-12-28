@@ -45,7 +45,6 @@ var items = map[Type]Item{
 		description: "Recover mana",
 		itemType:    ManaPotion,
 		effect: Effect{
-
 			manaRestore: 30,
 		},
 		category: Consumable,

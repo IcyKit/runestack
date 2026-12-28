@@ -134,6 +134,16 @@ func (g *Game) showInventory() error {
 				return err
 			}
 			fmt.Println("You successfully equiped item!")
+		case ui.Sell:
+			err := g.sellItem(idx)
+			if err != nil {
+				if errors.Is(err, character.ErrGoldOverflow) {
+					fmt.Println(err)
+					continue
+				}
+				return err
+			}
+			fmt.Printf("You successfully sold %s!\n", item.Name())
 		}
 		fmt.Println()
 	}
