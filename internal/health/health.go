@@ -65,3 +65,13 @@ func (h *Health) IncreaseMaximum(amount int) error {
 	h.maximum += amount
 	return nil
 }
+
+func FromValues(HP, maxHP int) (Health, error) {
+	if HP > maxHP || HP < 0 || maxHP <= 0 {
+		return Health{}, ErrInvalidHP
+	}
+	return Health{
+		current: HP,
+		maximum: maxHP,
+	}, nil
+}

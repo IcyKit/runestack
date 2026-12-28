@@ -9,4 +9,5 @@ var (
 	ErrInvalidIncreaseAmount = errors.New("invalid increase max hp amount")
 	ErrDead                  = errors.New("character dead")
 	ErrNegativeAmount        = errors.New("amount cannot be negative")
+	ErrInvalidHP             = errors.New("invalid HP")
 )

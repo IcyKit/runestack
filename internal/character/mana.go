@@ -77,3 +77,13 @@ func (c *Character) Mana() int {
 func (c *Character) MaxMana() int {
 	return c.mana.maximum
 }
+
+func manaFromValues(currMana, maxMana int) (mana, error) {
+	if currMana > maxMana || currMana < 0 || maxMana < 0 {
+		return mana{}, ErrInvalidMana
+	}
+	return mana{
+		current: currMana,
+		maximum: maxMana,
+	}, nil
+}

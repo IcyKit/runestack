@@ -43,11 +43,19 @@ func ReadClass(reader *bufio.Reader) (character.Class, error) {
 }
 
 func ReadCommand(reader *bufio.Reader) (Command, error) {
-	command, err := readNumber(reader, "Введите команду: ", int(Exit), int(Rest))
+	command, err := readNumber(reader, "Введите команду: ", int(Exit), int(Save))
 	if err != nil {
 		return Exit, err
 	}
 	return Command(command), nil
+}
+
+func ReadStartCommand(reader *bufio.Reader) (StartCommand, error) {
+	command, err := readNumber(reader, "Введите команду: ", int(ExitGame), int(Continue))
+	if err != nil {
+		return ExitGame, err
+	}
+	return StartCommand(command), nil
 }
 
 func readNumber(reader *bufio.Reader, prompt string, minValue, maxValue int) (int, error) {

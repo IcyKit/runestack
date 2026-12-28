@@ -9,4 +9,5 @@ const (
 	Inventory
 	Shop
 	Rest
+	Save
 )

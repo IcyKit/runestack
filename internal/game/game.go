@@ -83,6 +83,12 @@ func (g *Game) Run() error {
 			}
 		case ui.Rest:
 			g.rest()
+		case ui.Save:
+			if err := g.Save("save.json"); err != nil {
+				fmt.Println("error while saving game")
+				continue
+			}
+			fmt.Println("Game saved")
 		case ui.Inventory:
 			err := g.showInventory()
 			if err != nil {

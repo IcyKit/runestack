@@ -1,0 +1,29 @@
+{
+  "player": {
+    "name": "IcyKit",
+    "class": "Warrior",
+    "level": 1,
+    "xp": 70,
+    "gold": 40,
+    "strength": 15,
+    "agility": 8,
+    "intelligence": 5,
+    "hp": 102,
+    "max_hp": 150,
+    "mana": 30,
+    "max_mana": 30
+  },
+  "inventory": {
+    "items": [
+      "health_potion",
+      "health_potion",
+      "mana_potion",
+      "elixir",
+      "iron_sword",
+      "leather_armor",
+      "health_potion",
+      "mana_potion"
+    ],
+    "capacity": 20
+  }
+}
