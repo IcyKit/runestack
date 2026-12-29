@@ -15,7 +15,7 @@ func DrawBar(currAmount, maxAmount, width int) string {
 		return strings.Repeat("█", width)
 	}
 	var bar string
-	symCount := currAmount * width / maxAmount
+	symCount := int(float64(currAmount) / float64(maxAmount) * float64(width))
 	bar += strings.Repeat("█", symCount)
 	bar += strings.Repeat("░", width-symCount)
 	return bar

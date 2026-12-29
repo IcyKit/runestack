@@ -34,7 +34,7 @@ func (c *Character) Gold() int {
 
 func (c *Character) AttackPower() int {
 	if c.equipment.weapon == nil {
-		return c.strength
+		return c.baseDamageAttribute()
 	}
-	return c.strength + c.equipment.weapon.EquipmentStats().Attack()
+	return c.baseDamageAttribute() + c.equipment.weapon.EquipmentStats().Attack()
 }

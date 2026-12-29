@@ -16,7 +16,7 @@ const (
 func PrintStartText() {
 	fmt.Println()
 	fmt.Println("RuneStack")
-	fmt.Println("v0.9.5")
+	fmt.Println("v1.0.0")
 	fmt.Println()
 	fmt.Println("Приветствую тебя, странник!")
 	fmt.Println("─────────────── ✦ ─────────────────")
@@ -24,7 +24,7 @@ func PrintStartText() {
 	fmt.Println()
 }
 
-func RenderMenu() string {
+func RenderMenu(restPrice int) string {
 	box := NewBox(DefaultCardWidth)
 	box.AddLine("GAME MENU")
 	box.AddSeparator()
@@ -32,7 +32,7 @@ func RenderMenu() string {
 	box.AddLine(fmt.Sprintf("[%d] Explore", Explore))
 	box.AddLine(fmt.Sprintf("[%d] Inventory", Inventory))
 	box.AddLine(fmt.Sprintf("[%d] Shop", Shop))
-	box.AddLine(fmt.Sprintf("[%d] Rest", Rest))
+	box.AddLine(fmt.Sprintf("[%d] Rest (%d gold)", Rest, restPrice))
 	box.AddLine(fmt.Sprintf("[%d] Save", Save))
 	box.AddLine(fmt.Sprintf("[%d] Exit", Exit))
 	return box.String()

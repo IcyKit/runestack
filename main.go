@@ -2,7 +2,9 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"terminal-rpg/internal/character"
 	"terminal-rpg/internal/game"
@@ -28,7 +30,7 @@ func newGame(reader *bufio.Reader) (*game.Game, error) {
 }
 
 func continueGame(reader *bufio.Reader) (*game.Game, error) {
-	snap, err := game.LoadSnapshot("save.json")
+	snap, err := game.LoadSnapshot(game.SavePath)
 	if err != nil {
 		return nil, err
 	}
@@ -38,36 +40,41 @@ func continueGame(reader *bufio.Reader) (*game.Game, error) {
 func main() {
 	reader := bufio.NewReader(os.Stdin)
 	ui.PrintStartText()
-	fmt.Println(ui.RenderStartMenu())
-	fmt.Println()
-	startCommand, err := ui.ReadStartCommand(reader)
-	if err != nil {
-		fmt.Println("error:", err)
-		return
-	}
+	var gm *game.Game
 
-	switch startCommand {
-	case ui.ExitGame:
+	for {
+		fmt.Println(ui.RenderStartMenu())
+		fmt.Println()
+		startCommand, err := ui.ReadStartCommand(reader)
+		if err != nil {
+			fmt.Println("error:", err)
+			return
+		}
+		switch startCommand {
+		case ui.ExitGame:
+			return
+		case ui.New:
+			gm, err = newGame(reader)
+			if err != nil {
+				fmt.Println("error:", err)
+				return
+			}
+		case ui.Continue:
+			gm, err = continueGame(reader)
+			if err != nil {
+				if errors.Is(err, fs.ErrNotExist) {
+					fmt.Println("no saved game found")
+					continue
+				}
+				fmt.Println("error:", err)
+				continue
+			}
+		}
+
+		if err := gm.Run(); err != nil {
+			fmt.Println("error:", err)
+			break
+		}
 		return
-	case ui.New:
-		gm, err := newGame(reader)
-		if err != nil {
-			fmt.Println("error:", err)
-			return
-		}
-		if err := gm.Run(); err != nil {
-			fmt.Println("error:", err)
-			return
-		}
-	case ui.Continue:
-		gm, err := continueGame(reader)
-		if err != nil {
-			fmt.Println("error:", err)
-			return
-		}
-		if err := gm.Run(); err != nil {
-			fmt.Println("error:", err)
-			return
-		}
 	}
 }

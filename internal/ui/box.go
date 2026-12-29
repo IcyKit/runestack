@@ -37,10 +37,6 @@ func (b *Box) AddLine(text string) {
 	}
 }
 
-func (b *Box) AddField() {
-
-}
-
 func (b *Box) AddSeparator() {
 	content := RenderHorizontalLine(b.width, HorizontalSepLeftLine, HorizontalSepRightLine)
 	b.builder.WriteString(content)

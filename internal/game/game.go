@@ -13,6 +13,10 @@ import (
 	"terminal-rpg/internal/ui"
 )
 
+const SavePath = "save.json"
+
+const RestPrice = 20
+
 type Game struct {
 	player    *character.Character
 	reader    *bufio.Reader
@@ -58,13 +62,13 @@ func (g *Game) giveStarterItems() error {
 }
 
 func (g *Game) Run() error {
-	ui.DrawMainScreen()
+	ui.DrawMainScreen(RestPrice)
 	for {
 		command, err := ui.ReadCommand(g.reader)
 		if err != nil {
 			return err
 		}
-		ui.DrawMainScreen()
+		ui.DrawMainScreen(RestPrice)
 		switch command {
 		case ui.Exit:
 			return nil
@@ -82,10 +86,17 @@ func (g *Game) Run() error {
 				return nil
 			}
 		case ui.Rest:
-			g.rest()
+			err := g.rest()
+			if err != nil {
+				if errors.Is(err, character.ErrStatsFull) || errors.Is(err, character.ErrNotEnoughGold) {
+					fmt.Println("error:", err)
+					continue
+				}
+				return err
+			}
 		case ui.Save:
-			if err := g.Save("save.json"); err != nil {
-				fmt.Println("error while saving game")
+			if err := g.Save(SavePath); err != nil {
+				fmt.Println("error while saving game:", err)
 				continue
 			}
 			fmt.Println("Game saved")

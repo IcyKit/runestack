@@ -4,7 +4,18 @@ import (
 	"math"
 	"strings"
 	"terminal-rpg/internal/item"
+	"unicode/utf8"
 )
+
+func validateName(name string) error {
+	if name == "" {
+		return ErrUnsupportedName
+	}
+	if utf8.RuneCountInString(name) > MaxNameLength {
+		return ErrNameLen
+	}
+	return nil
+}
 
 func validateEquipment(itemType item.Type, expectedCategory item.Category) error {
 	if itemType != "" {
@@ -20,8 +31,8 @@ func validateEquipment(itemType item.Type, expectedCategory item.Category) error
 }
 
 func (c *CharacterSnapshot) Validate() error {
-	if strings.TrimSpace(c.Name) == "" {
-		return ErrUnsupportedName
+	if err := validateName(strings.TrimSpace(c.Name)); err != nil {
+		return err
 	}
 	_, ok := characterCharacteristics[c.Class]
 	if !ok {

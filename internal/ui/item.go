@@ -74,7 +74,7 @@ func RenderItem(selectedItem item.Item) string {
 	box.AddSeparator()
 
 	box.AddLine(fmt.Sprintf("%-*s%s", DefaultLabelWidth, "Description:", selectedItem.Description()))
-	box.AddLine(fmt.Sprintf("%-*s%d gold", DefaultLabelWidth, "Price:", selectedItem.Price()))
+	box.AddLine(fmt.Sprintf("%-*s%d gold", DefaultLabelWidth, "Sell price:", selectedItem.SellPrice()))
 
 	box.AddSeparator()
 

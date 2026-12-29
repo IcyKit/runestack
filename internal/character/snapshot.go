@@ -1,6 +1,7 @@
 package character
 
 import (
+	"strings"
 	"terminal-rpg/internal/health"
 	"terminal-rpg/internal/item"
 )
@@ -62,7 +63,7 @@ func FromSnapshot(snap CharacterSnapshot) (Character, error) {
 		return Character{}, err
 	}
 	char := Character{
-		name:  snap.Name,
+		name:  strings.TrimSpace(snap.Name),
 		class: snap.Class,
 		level: snap.Level,
 		xp:    snap.XP,

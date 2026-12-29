@@ -7,6 +7,7 @@ import (
 	"strings"
 	"terminal-rpg/internal/character"
 	"terminal-rpg/internal/item"
+	"unicode/utf8"
 )
 
 func ReadName(reader *bufio.Reader) (string, error) {
@@ -19,6 +20,10 @@ func ReadName(reader *bufio.Reader) (string, error) {
 		trimmedStr := strings.TrimSpace(str)
 		if trimmedStr == "" {
 			fmt.Println(character.ErrUnsupportedName)
+			continue
+		}
+		if utf8.RuneCountInString(trimmedStr) > character.MaxNameLength {
+			fmt.Println(character.ErrNameLen)
 			continue
 		}
 		return trimmedStr, nil

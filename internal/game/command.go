@@ -45,14 +45,23 @@ func (g *Game) showCharacter() error {
 	}
 }
 
-func (g *Game) rest() {
-	err := g.player.Rest()
-	if err != nil {
-		fmt.Println("error:", err)
-		return
+func (g *Game) rest() error {
+	p := *g.player
+	if p.HP() == p.MaxHP() && p.Mana() == p.MaxMana() {
+		return character.ErrStatsFull
 	}
+	err := p.SpendGold(RestPrice)
+	if err != nil {
+		return err
+	}
+	err = p.Rest()
+	if err != nil {
+		return err
+	}
+	*g.player = p
 	fmt.Println("You've rested!")
 	fmt.Println()
+	return nil
 }
 
 func (g *Game) useItem(selectedItem item.Item) (bool, error) {
@@ -133,7 +142,7 @@ func (g *Game) showInventory() error {
 			if err != nil {
 				return err
 			}
-			fmt.Println("You successfully equiped item!")
+			fmt.Println("You successfully equipped item!")
 		case ui.Sell:
 			err := g.sellItem(idx)
 			if err != nil {

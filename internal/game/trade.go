@@ -29,8 +29,8 @@ func (g *Game) sellItem(idx int) error {
 	if err != nil {
 		return err
 	}
-	sellPrice := selectedItem.Price() / 2
-	err = p.AddGold(int(sellPrice))
+	sellPrice := selectedItem.SellPrice()
+	err = p.AddGold(sellPrice)
 	if err != nil {
 		return err
 	}

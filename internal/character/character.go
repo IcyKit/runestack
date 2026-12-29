@@ -14,6 +14,7 @@ const (
 )
 
 const NextLevelRate = 100
+const MaxNameLength = 19
 
 type Character struct {
 	name      string
@@ -29,8 +30,9 @@ type Character struct {
 
 func New(name string, class Class) (Character, error) {
 	name = strings.TrimSpace(name)
-	if len(name) == 0 {
-		return Character{}, ErrUnsupportedName
+	err := validateName(name)
+	if err != nil {
+		return Character{}, err
 	}
 	stats, ok := characterCharacteristics[class]
 	if !ok {

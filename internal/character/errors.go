@@ -22,4 +22,6 @@ var (
 	ErrInvalidMana       = errors.New("invalid mana")
 	ErrInvalidAttributes = errors.New("invalid attributes")
 	ErrInvalidEquip      = errors.New("invalid equipment")
+	ErrStatsFull         = errors.New("Your HP and MP are already full")
+	ErrNameLen           = errors.New("name is too long")
 )

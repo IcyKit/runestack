@@ -51,7 +51,7 @@ var items = map[Type]Item{
 	},
 	Elixir: {
 		name:        "Elixir",
-		price:       40,
+		price:       25,
 		description: "Recover HP and Mana",
 		itemType:    Elixir,
 		effect: Effect{
@@ -100,6 +100,10 @@ func (i Item) Description() string {
 
 func (i Item) Price() int {
 	return i.price
+}
+
+func (i Item) SellPrice() int {
+	return i.price / 2
 }
 
 func (i Item) Type() Type {

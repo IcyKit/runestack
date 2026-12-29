@@ -139,3 +139,16 @@ func (c *Character) levelUp() error {
 
 	return nil
 }
+
+func (c *Character) baseDamageAttribute() int {
+	switch c.class {
+	case Warrior:
+		return c.strength
+	case Mage:
+		return c.intelligence
+	case Rogue:
+		return c.agility
+	default:
+		return 0
+	}
+}

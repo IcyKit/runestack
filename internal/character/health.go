@@ -10,7 +10,10 @@ func (c *Character) TakeDamage(dmg int) error {
 	if dmg < 0 {
 		return ErrNegativeAmount
 	}
-	finalDamage := max(0, dmg-c.Defense())
+	if dmg == 0 {
+		return c.hp.TakeDamage(0)
+	}
+	finalDamage := max(1, dmg-c.Defense())
 	return c.hp.TakeDamage(finalDamage)
 }
 
